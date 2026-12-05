@@ -18,7 +18,7 @@ d.querySelectorAll('[data-words]').forEach(function(el){var words=el.textContent
 // появление
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;if(t.classList.contains('mosaic__line')){t.querySelectorAll('.card').forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';c.classList.add('in')})}else t.classList.add('in');io.unobserve(t)}})},{rootMargin:'0px 0px -12% 0px'}):null;
 d.querySelectorAll('.rv,.words').forEach(function(el){io?io.observe(el):(el.classList.add('in'),el.querySelectorAll('.card').forEach(function(c){c.classList.add('in')}))});
-// мозаика: короткие карточки растут по высоте вместе с прокруткой (как у референса)
+// мозаика: короткие карточки растут по высоте вместе с прокруткой
 var lines=[].slice.call(d.querySelectorAll('.mosaic__line'));
 function grow(){var vh=innerHeight,mob=innerWidth<=1100;if(mob){lines.forEach(function(l){l.querySelectorAll('.card[data-h0]').forEach(function(c){c.style.height=''})});return}lines.forEach(function(l){var top=l.getBoundingClientRect().top,start=vh+30,end=vh*.2,p=Math.max(0,Math.min(1,(start-top)/(start-end)));
  l.querySelectorAll('.card[data-h0]').forEach(function(c){var full=mob?(c.dataset.full||(c.style.height='',c.dataset.full=c.offsetHeight)):l.clientHeight;var h0=+c.dataset.h0/473*full;c.style.height=Math.round(h0+(full-h0)*p)+'px'})})}
