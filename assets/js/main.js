@@ -32,11 +32,9 @@ d.querySelectorAll('.card--slider').forEach(function(card){var s=card.querySelec
  var t=setInterval(function(){go(i+1)},5000);card.addEventListener('mouseenter',function(){clearInterval(t)})});
 // врачи
 var img='assets/img/doctors/',DOC=window.DOCTORS||[];
-function card(x){return '<button class="doc" data-id="'+x.id+'" data-tags="'+x.tags.join(' ')+'"><span class="doc__ph"><img src="'+img+x.id+'-light.webp" data-alt="'+img+x.alt+'-light.webp" alt="'+(x.unknown?'Врач клиники «Доктор Шейх»':x.name)+'" loading="lazy" width="800" height="1000"></span><span class="doc__body"><span class="doc__name">'+x.name+'</span><span class="doc__spec">'+x.spec+'</span>'+(x.check?'<span class="doc__chk">'+(x.unknown?'нужна подпись':'сверить имя')+'</span>':'')+'</span></button>'}
+function card(x){return '<button class="doc" data-id="'+x.id+'" data-tags="'+x.tags.join(' ')+'"><span class="doc__ph"><img src="'+img+x.id+'-light.webp" alt="'+(x.unknown?'Врач клиники «Доктор Шейх»':x.name)+'" loading="lazy" decoding="async" width="640" height="800">'+(x.alt!==x.id?'<img class="doc__alt" src="'+img+x.alt+'-light.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="800">':'')+'</span><span class="doc__body"><span class="doc__name">'+x.name+'</span><span class="doc__spec">'+x.spec+'</span>'+(x.check?'<span class="doc__chk">'+(x.unknown?'нужна подпись':'сверить имя')+'</span>':'')+'</span></button>'}
 d.querySelectorAll('[data-docs]').forEach(function(box){var list=DOC.filter(function(x){return box.hasAttribute('data-known')?!x.unknown:true});var lim=+box.getAttribute('data-limit')||0;box.innerHTML=(lim?list.slice(0,lim):list).map(card).join('');
- box.addEventListener('mouseover',function(e){var i=e.target.closest('.doc img');if(i&&!i.dataset.o){i.dataset.o=i.src;i.src=i.dataset.alt}});
- box.addEventListener('mouseout',function(e){var i=e.target.closest('.doc img');if(i&&i.dataset.o){i.src=i.dataset.o;delete i.dataset.o}});
- box.addEventListener('click',function(e){var c=e.target.closest('.doc');if(c)openDoc(c.dataset.id)})});
+  box.addEventListener('click',function(e){var c=e.target.closest('.doc');if(c)openDoc(c.dataset.id)})});
 var f=d.querySelector('[data-filters]');if(f)f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});d.querySelectorAll('[data-docs] .doc').forEach(function(c){c.hidden=b.dataset.f!=='all'&&(' '+c.dataset.tags+' ').indexOf(' '+b.dataset.f+' ')<0})});
 d.querySelectorAll('[data-track]').forEach(function(w){var tr=w.querySelector('.team__track'),p=w.querySelector('[data-prev]'),n=w.querySelector('[data-nextt]');function st(){p.disabled=tr.scrollLeft<4;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4}
  function step(){var c=tr.querySelector('.doc');return c?c.offsetWidth+16:300}
@@ -45,6 +43,9 @@ var dlg=d.querySelector('dialog.dlg');
 function openDoc(id){if(!dlg)return;var x=DOC.find(function(y){return y.id===id});dlg.querySelector('img').src=img+x.id+(x.pose?'-pose':'-light')+'.webp';dlg.querySelector('img').alt=x.name;dlg.querySelector('[data-n]').textContent=x.name;dlg.querySelector('[data-s]').textContent=x.spec;dlg.querySelector('[data-e]').textContent=x.exp||'уточняется';
  dlg.querySelector('[data-d]').textContent=x.tags.map(function(t){return {therapy:'терапия',surgery:'хирургия',ortho:'ортодонтия',perio:'пародонтология'}[t]}).join(', ')||'уточняется';dlg.showModal()}
 if(dlg){dlg.querySelector('.dlg__x').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})}
+// второе фото врачей подгружаем заранее
+function preloadAlts(){d.querySelectorAll('.doc__alt').forEach(function(i){i.loading='eager'})}
+if(d.readyState==='complete')setTimeout(preloadAlts,500);else addEventListener('load',function(){setTimeout(preloadAlts,500)});
 // форма
 d.querySelectorAll('form.form').forEach(function(fm){function chk(){fm.classList.toggle('is-valid',fm.checkValidity())}fm.addEventListener('input',chk);fm.addEventListener('change',chk);
  fm.addEventListener('submit',function(e){e.preventDefault();if(fm.checkValidity())fm.classList.add('sent')})});
