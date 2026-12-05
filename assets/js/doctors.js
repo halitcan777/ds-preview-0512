@@ -48,7 +48,7 @@ window.DOCTORS=[
   "tags": [
    "surgery"
   ],
-  "alt": "s137",
+  "alt": "s136",
   "pose": true
  },
  {
