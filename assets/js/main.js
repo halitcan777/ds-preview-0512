@@ -14,13 +14,13 @@ var bg=d.querySelector('.burger');if(bg)bg.addEventListener('click',function(){v
 // баннер
 function ld(){d.body.classList.add('is-loaded')}if(d.readyState==='complete')setTimeout(ld,300);else addEventListener('load',function(){setTimeout(ld,300)});setTimeout(ld,3000);
 // пословное проявление
-d.querySelectorAll('[data-words]').forEach(function(el){var words=el.textContent.trim().split(/\s+/);el.innerHTML=words.map(function(w,i){return '<span class="w" style="transition-delay:'+(i*0.045).toFixed(3)+'s">'+w+'</span>'}).join(' ');el.classList.add('words')});
+d.querySelectorAll('[data-words]').forEach(function(el){var words=el.textContent.trim().split(/\s+/);el.innerHTML=words.map(function(w,i){return '<span class="w" style="transition-delay:'+(i*0.07).toFixed(3)+'s">'+w+'</span>'}).join(' ');el.classList.add('words')});
 // появление
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;if(t.classList.contains('mosaic__line')){t.querySelectorAll('.card').forEach(function(c,i){c.style.transitionDelay=(i*0.12)+'s';c.classList.add('in')})}else t.classList.add('in');io.unobserve(t)}})},{rootMargin:'0px 0px -12% 0px'}):null;
 d.querySelectorAll('.rv,.words').forEach(function(el){io?io.observe(el):(el.classList.add('in'),el.querySelectorAll('.card').forEach(function(c){c.classList.add('in')}))});
 // мозаика: короткие карточки растут по высоте вместе с прокруткой
 var lines=[].slice.call(d.querySelectorAll('.mosaic__line'));
-function grow(){var vh=innerHeight,mob=innerWidth<=1100;if(mob){lines.forEach(function(l){l.querySelectorAll('.card[data-h0]').forEach(function(c){c.style.height=''})});return}lines.forEach(function(l){var top=l.getBoundingClientRect().top,start=vh+30,end=vh*.2,p=Math.max(0,Math.min(1,(start-top)/(start-end)));
+function grow(){var vh=innerHeight,mob=innerWidth<=1100;if(mob){lines.forEach(function(l){l.querySelectorAll('.card[data-h0]').forEach(function(c){c.style.height=''})});return}lines.forEach(function(l){var top=l.getBoundingClientRect().top,start=vh+80,end=vh*.02,p=Math.max(0,Math.min(1,(start-top)/(start-end)));
  l.querySelectorAll('.card[data-h0]').forEach(function(c){var full=mob?(c.dataset.full||(c.style.height='',c.dataset.full=c.offsetHeight)):l.clientHeight;var h0=+c.dataset.h0/473*full;c.style.height=Math.round(h0+(full-h0)*p)+'px'})})}
 if(lines.length){var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){grow();tk=false})}},{passive:true});addEventListener('resize',function(){lines.forEach(function(l){l.querySelectorAll('.card[data-h0]').forEach(function(c){delete c.dataset.full;c.style.height=''})});grow()});grow()}
 // слайдер в карточке
