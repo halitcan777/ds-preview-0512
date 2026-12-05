@@ -31,7 +31,7 @@ d.querySelectorAll('.card--slider').forEach(function(card){var s=card.querySelec
  var nx=card.querySelector('[data-next]');if(nx)nx.addEventListener('click',function(){go(i+1)});go(0);
  var t=setInterval(function(){go(i+1)},5000);card.addEventListener('mouseenter',function(){clearInterval(t)})});
 // врачи
-var img='assets/img/doctors/',DOC=window.DOCTORS||[];
+var img='assets/img/doctors/',DOC=window.DOCTORS||[],LOCAL=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
 function card(x){return '<button class="doc" data-id="'+x.id+'" data-tags="'+x.tags.join(' ')+'"><span class="doc__ph"><img src="'+img+x.id+'-light.webp" alt="'+(x.unknown?'Врач клиники «Доктор Шейх»':x.name)+'" decoding="async" width="640" height="800">'+(x.alt!==x.id?'<img class="doc__alt" src="'+img+x.alt+'-light.webp" alt="" aria-hidden="true" decoding="async" width="640" height="800">':'')+'</span><span class="doc__body"><span class="doc__name">'+x.name+'</span><span class="doc__spec">'+x.spec+'</span>'+(x.check?'<span class="doc__chk">'+(x.unknown?'нужна подпись':'сверить имя')+'</span>':'')+'</span></button>'}
 d.querySelectorAll('[data-docs]').forEach(function(box){var list=DOC.filter(function(x){return box.hasAttribute('data-known')?!x.unknown:true});var lim=+box.getAttribute('data-limit')||0;box.innerHTML=(lim?list.slice(0,lim):list).map(card).join('');
   box.addEventListener('click',function(e){var c=e.target.closest('.doc');if(c)openDoc(c.dataset.id)})});
