@@ -58,7 +58,7 @@ window.DOCTORS=[
   "tags": [
    "therapy"
   ],
-  "alt": "s032",
+  "alt": "s031",
   "check": true,
   "pose": true
  },
@@ -118,7 +118,7 @@ window.DOCTORS=[
   "name": "Врач клиники",
   "spec": "Имя и специализация уточняются",
   "tags": [],
-  "alt": "s163",
+  "alt": "s162",
   "check": true,
   "unknown": true
  },
@@ -136,7 +136,7 @@ window.DOCTORS=[
   "name": "Врач клиники",
   "spec": "Имя и специализация уточняются",
   "tags": [],
-  "alt": "s197",
+  "alt": "s195",
   "check": true,
   "unknown": true
  },
@@ -154,7 +154,7 @@ window.DOCTORS=[
   "name": "Врач клиники",
   "spec": "Имя и специализация уточняются",
   "tags": [],
-  "alt": "s270",
+  "alt": "s267",
   "check": true,
   "unknown": true
  },
