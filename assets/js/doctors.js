@@ -9,7 +9,13 @@ window.DOCTORS=[
   "exp": "21 год",
   "alt": "srg34",
   "lead": true,
-  "photos": 3
+  "photos": 3,
+  "full": [
+   49,
+   47,
+   49,
+   52
+  ]
  },
  {
   "id": "037",
@@ -21,7 +27,13 @@ window.DOCTORS=[
   ],
   "alt": "s041",
   "pose": true,
-  "photos": 4
+  "photos": 4,
+  "full": [
+   51,
+   46,
+   50,
+   52
+  ]
  },
  {
   "id": "008",
@@ -32,7 +44,13 @@ window.DOCTORS=[
   ],
   "alt": "s009",
   "pose": true,
-  "photos": 4
+  "photos": 4,
+  "full": [
+   50,
+   48,
+   50,
+   51
+  ]
  },
  {
   "id": "087",

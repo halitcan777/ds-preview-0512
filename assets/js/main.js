@@ -43,8 +43,9 @@ var dlg=d.querySelector('dialog.dlg');
 function openDoc(id){if(!dlg)return;var x=DOC.find(function(y){return y.id===id}),p='assets/img/people/',bg=dlg.querySelector('.people__bg'),nav=dlg.querySelector('.people__nav'),imgs=[],tabs=[],cur=-1;
  bg.innerHTML='';nav.innerHTML='';
  function go(k){if(k===cur)return;cur=k;imgs.forEach(function(im,j){im.classList.toggle('is-active',j===k)});tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===k)})}
- for(var k=1;k<=(x.photos||0);k++){(function(k){var im=new Image();im.alt=k===1?(x.unknown?'Врач клиники «Доктор Шейх»':x.name):'';im.width=1500;im.height=984;im.decoding='async';im.src=p+x.id+'-'+k+'.webp';bg.appendChild(im);imgs.push(im);
-  var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Фото '+k);b.innerHTML='<img src="'+p+x.id+'-'+k+'-av.webp" alt="" width="72" height="72" decoding="async">';nav.appendChild(b);tabs.push(b);b.addEventListener('click',function(){go(k-1)})})(k)}
+ var fl=x.full,n=fl?fl.length:(x.photos||0),pre=fl?'-f':'-';dlg.querySelector('.people').classList.toggle('is-full',!!fl);
+ for(var k=1;k<=n;k++){(function(k){var im=new Image();im.alt=k===1?(x.unknown?'Врач клиники «Доктор Шейх»':x.name):'';if(fl)im.style.objectPosition=fl[k-1]+'% 0';else{im.width=1500;im.height=984}im.decoding='async';im.src=p+x.id+pre+k+'.webp';bg.appendChild(im);imgs.push(im);
+  var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Фото '+k);b.innerHTML='<img src="'+p+x.id+pre+k+'-av.webp" alt="" width="72" height="72" decoding="async">';nav.appendChild(b);tabs.push(b);b.addEventListener('click',function(){go(k-1)})})(k)}
  nav.onkeydown=function(e){var s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!s||!tabs.length)return;e.preventDefault();var n=(cur+s+tabs.length)%tabs.length;go(n);tabs[n].focus()};
  var dirs=x.tags.map(function(t){return {therapy:'терапия',surgery:'хирургия и имплантация',ortho:'ортодонтия',perio:'пародонтология'}[t]}).join(', ');
  dlg.querySelector('[data-n]').textContent=x.name;
