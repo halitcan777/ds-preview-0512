@@ -417,3 +417,53 @@ dialog.dlg[open]{animation:dlg-in .45s var(--ease)}
 }
 
 .dlg__info [hidden]{display:none}
+
+/* ===== people ===== */
+.people{position:relative;height:100svh;min-height:640px;max-height:900px;background:radial-gradient(ellipse 70% 80% at 50% 45%,#B5B1A9 0,#A5A199 60%,#98948C 100%);color:#fff;overflow:hidden}
+.people__bg{position:absolute;inset:0}
+.people__bg img{position:absolute;left:50%;bottom:0;height:84%;width:auto;max-width:none;opacity:0;transform:translateX(-50%) translateY(16px);transition:opacity .7s ease,transform 1.4s var(--ease)}
+.people__bg img.is-active{opacity:1;transform:translateX(-50%)}
+.people__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(52,48,42,.5) 0,rgba(52,48,42,.2) 18%,rgba(52,48,42,0) 34%),linear-gradient(to bottom,rgba(52,48,42,.22) 0,rgba(52,48,42,0) 34%)}
+.people__wrap{position:relative;height:100%;padding:72px var(--cp) 0;display:flex;flex-direction:column}
+.people__title{max-width:440px;text-wrap:balance;font-family:var(--f-h);font-weight:400;font-size:44px;line-height:52px;letter-spacing:-.01em}
+.people__text{position:absolute;top:80px;right:var(--cp);width:300px;font-size:18px;line-height:25px}
+.people__row{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.people__nav{display:flex;gap:16px;padding-top:16px}
+.people__nav button{position:relative;flex:0 0 72px;width:72px;height:72px;border-radius:50%;background:#bdb9b1;transition:transform .4s var(--ease),opacity .3s}
+.people__nav img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.people__nav button::before{content:'';position:absolute;left:50%;top:-14px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s var(--ease)}
+.people__nav button[aria-selected=true]::before{opacity:1;transform:none}
+.people__nav button:hover{transform:translateY(-4px)}
+.people__nav button:focus-visible,.people__more:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.people__more{position:relative;flex:0 0 76px;width:76px;height:76px;border-radius:50%;overflow:hidden;color:#fff}
+.people__more img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.people__more span{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:400;line-height:1;background:rgba(0,15,43,.35);transition:background-color .3s}
+.people__more:hover img{transform:scale(1.12)}.people__more:hover span{background:var(--accent)}
+.people__line{margin-top:24px;padding:24px 0 32px;border-top:1px solid rgba(255,255,255,.28);display:grid;grid-template-columns:4fr 5fr 2fr auto;gap:var(--gut);font-size:16px;line-height:22px;transition:opacity .3s}
+.people__line.is-out{opacity:0}
+.people__line a{justify-self:end;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;transition:color .3s}
+.people__line a:hover{color:var(--accent)}
+@media (max-width:1100px){
+  .people__nav{gap:12px}.people__nav button{flex-basis:60px;width:60px;height:60px}
+  .people__more{flex-basis:60px;width:60px;height:60px}
+  .people__title{font-size:36px;line-height:43px;max-width:360px}
+  .people__text{width:250px;font-size:16px;line-height:22px}
+}
+@media (max-width:700px){
+  .people{height:100svh;min-height:620px;max-height:820px}
+  .people__wrap{padding-top:40px}
+  .people__bg img{height:76%}
+  .people__title{font-size:28px;line-height:34px;max-width:300px}
+  .people__text{display:none}
+  .people__row{gap:12px}
+  .people__nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;gap:10px;padding:18px 0 4px;margin-left:calc(-1 * var(--cp));padding-left:var(--cp)}
+  .people__nav::-webkit-scrollbar{display:none}
+  .people__nav button{flex-basis:52px;width:52px;height:52px}
+  .people__more{flex-basis:52px;width:52px;height:52px}
+  .people__line{margin-top:16px;padding:16px 0 24px;grid-template-columns:1fr auto;gap:4px 16px;font-size:15px;line-height:20px}
+  .people__line span:nth-child(1){font-weight:500}
+  .people__line span:nth-child(2){grid-column:1;grid-row:2;opacity:.85}
+  .people__line span:nth-child(3){display:none}
+  .people__line a{grid-column:2;grid-row:1}
+}
+@media (prefers-reduced-motion:reduce){.people__bg img,.people__bg img.is-active{transition:opacity .3s;transform:translateX(-50%)}}
