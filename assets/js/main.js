@@ -57,6 +57,8 @@ if(dlg){dlg.querySelector('.dlg__x').addEventListener('click',function(){dlg.clo
 // второе фото врачей подгружаем заранее
 function preloadAlts(){d.querySelectorAll('.doc__alt').forEach(function(i){i.loading='eager'})}
 if(d.readyState==='complete')setTimeout(preloadAlts,500);else addEventListener('load',function(){setTimeout(preloadAlts,500)});
+// поле «что беспокоит» растёт по тексту
+d.querySelectorAll('.field textarea').forEach(function(t){t.addEventListener('input',function(){t.style.height='54px';t.style.height=Math.max(54,t.scrollHeight)+'px'})});
 // форма
 d.querySelectorAll('form.form').forEach(function(fm){function chk(){fm.classList.toggle('is-valid',fm.checkValidity())}fm.addEventListener('input',chk);fm.addEventListener('change',chk);
  fm.addEventListener('submit',function(e){e.preventDefault();if(fm.checkValidity())fm.classList.add('sent')})});

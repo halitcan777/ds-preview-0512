@@ -170,6 +170,7 @@ a.card:hover .card__label>span::before{transform:scaleX(1)}
 .form__inputs{display:flex;flex-direction:column;gap:32px}
 .field{position:relative;border-bottom:1px solid #c5c6c8}
 .field input,.field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;outline:0;padding:24px 0 8px;resize:none}
+.field textarea{display:block;height:54px;overflow:hidden}
 .field label{position:absolute;left:0;top:24px;font-size:16px;color:var(--muted2);pointer-events:none;transition:transform var(--t-quick),font-size var(--t-quick),top var(--t-quick)}
 .field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:0;font-size:12px}
 .field:focus-within{border-color:var(--brand)}
