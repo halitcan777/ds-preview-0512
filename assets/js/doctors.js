@@ -1,7 +1,6 @@
 window.DOCTORS=[
  {
   "id": "regina",
-  "wide": true,
   "name": "Эль-Шейх Регина Григорьевна",
   "spec": "Главный врач, стоматолог-терапевт, микроскопист",
   "tags": [
@@ -9,11 +8,11 @@ window.DOCTORS=[
   ],
   "exp": "21 год",
   "alt": "srg34",
-  "lead": true
+  "lead": true,
+  "photos": 3
  },
  {
   "id": "037",
-  "wide": true,
   "name": "Сабаиха Салиха Зульфатовна",
   "spec": "Пародонтолог, ортодонт",
   "tags": [
@@ -21,44 +20,44 @@ window.DOCTORS=[
    "perio"
   ],
   "alt": "s041",
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "008",
-  "wide": true,
   "name": "Агаджани Пуя Сайфуллаевич",
   "spec": "Врач-стоматолог, микроскопист",
   "tags": [
    "therapy"
   ],
   "alt": "s009",
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "087",
-  "wide": true,
   "name": "Давлатов Достон Жумакулович",
   "spec": "Врач-стоматолог, микроскопист",
   "tags": [
    "therapy"
   ],
   "alt": "s094",
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "138",
-  "wide": true,
   "name": "Рабаданов Раджаб Алиевич",
   "spec": "Врач-хирург общей практики, микроскопист",
   "tags": [
    "surgery"
   ],
   "alt": "s136",
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "028",
-  "wide": true,
   "name": "Хизбулаев Рамазан Хизбулаевич",
   "spec": "Врач-стоматолог, микроскопист",
   "tags": [
@@ -66,11 +65,11 @@ window.DOCTORS=[
   ],
   "alt": "s031",
   "check": true,
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "113",
-  "wide": true,
   "name": "Сеидов Нурулла Мурадович",
   "spec": "Врач-стоматолог, микроскопист",
   "tags": [
@@ -78,11 +77,11 @@ window.DOCTORS=[
   ],
   "alt": "s112",
   "check": true,
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "213",
-  "wide": true,
   "name": "Агаджани Ильзира Ильмировна",
   "spec": "Врач-стоматолог, микроскопист",
   "tags": [
@@ -90,11 +89,11 @@ window.DOCTORS=[
   ],
   "alt": "s216",
   "check": true,
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "068",
-  "wide": true,
   "name": "Шарафиева Алия Рафисовна",
   "spec": "Врач-стоматолог, эндодонтист, микроскопист",
   "tags": [
@@ -102,7 +101,8 @@ window.DOCTORS=[
   ],
   "alt": "s073",
   "check": true,
-  "pose": true
+  "pose": true,
+  "photos": 4
  },
  {
   "id": "052",
@@ -111,7 +111,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s057",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "119",
@@ -120,7 +121,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s123",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "158",
@@ -129,7 +131,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s162",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "177",
@@ -138,7 +141,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s182",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "191",
@@ -147,7 +151,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s195",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "225",
@@ -156,7 +161,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s229",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "268",
@@ -165,7 +171,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s267",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "284",
@@ -174,7 +181,8 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s290",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  },
  {
   "id": "299",
@@ -183,6 +191,7 @@ window.DOCTORS=[
   "tags": [],
   "alt": "s299",
   "check": true,
-  "unknown": true
+  "unknown": true,
+  "photos": 4
  }
 ];

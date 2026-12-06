@@ -40,22 +40,19 @@ d.querySelectorAll('[data-track]').forEach(function(w){var tr=w.querySelector('.
  function step(){var c=tr.querySelector('.doc');return c?c.offsetWidth+16:300}
  p.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:'smooth'})});n.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:'smooth'})});tr.addEventListener('scroll',st,{passive:true});setTimeout(st,300)});
 var dlg=d.querySelector('dialog.dlg');
-function openDoc(id){if(!dlg)return;var x=DOC.find(function(y){return y.id===id});dlg.querySelector('img').src=img+x.id+(x.pose?'-pose':'-light')+'.webp';dlg.querySelector('img').alt=x.name;dlg.querySelector('[data-n]').textContent=x.name;dlg.querySelector('[data-s]').textContent=x.spec;dlg.querySelector('[data-e]').textContent=x.exp||'уточняется';
- dlg.querySelector('[data-d]').textContent=x.tags.map(function(t){return {therapy:'терапия',surgery:'хирургия',ortho:'ортодонтия',perio:'пародонтология'}[t]}).join(', ')||'уточняется';if(!LOCAL){dlg.querySelectorAll('dd').forEach(function(dd){var hide=/уточня/.test(dd.textContent);dd.hidden=hide;dd.previousElementSibling.hidden=hide});var sp=dlg.querySelector('[data-s]');sp.hidden=/уточня/.test(sp.textContent)}dlg.showModal()}
-if(dlg){dlg.querySelector('.dlg__x').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})}
-// блок «люди»: большой портрет и ряд аватаров
-d.querySelectorAll('[data-people]').forEach(function(sec){var list=DOC.filter(function(x){return x.wide});if(!list.length){sec.hidden=true;return}
- var p='assets/img/people/',bg=sec.querySelector('.people__bg'),nav=sec.querySelector('.people__nav'),line=sec.querySelector('.people__line'),cur=-1,imgs=[],tabs=[];
- list.forEach(function(x,k){var im=new Image();im.alt=x.name;im.decoding='async';im.dataset.src=p+x.id+'.webp';im.width=1500;im.height=984;bg.appendChild(im);imgs.push(im);
-  var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',x.name);b.innerHTML='<img src="'+p+x.id+'-av.webp" alt="" width="72" height="72" loading="lazy" decoding="async">';nav.appendChild(b);tabs.push(b);
-  b.addEventListener('click',function(){go(k)});b.addEventListener('mouseenter',function(){load(k)})});
- function load(k){var im=imgs[k];if(!im.src)im.src=im.dataset.src}
- function fill(x){line.querySelector('[data-pn]').textContent=x.name;line.querySelector('[data-ps]').textContent=x.spec;line.querySelector('[data-pe]').textContent=x.exp?'Стаж '+x.exp:''}
- function go(k){if(k===cur)return;var first=cur<0;cur=k;load(k);imgs.forEach(function(im,j){im.classList.toggle('is-active',j===k)});tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===k)});
-  if(first){fill(list[k]);return}line.classList.add('is-out');setTimeout(function(){fill(list[k]);line.classList.remove('is-out')},300)}
- sec.querySelector('[data-more]').addEventListener('click',function(){openDoc(list[cur].id)});
- nav.addEventListener('keydown',function(e){var s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!s)return;var n=(cur+s+list.length)%list.length;go(n);tabs[n].focus()});
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();go(0);setTimeout(function(){list.forEach(function(_,k){load(k)})},1200)},{rootMargin:'600px'});io.observe(sec)}else go(0)});
+function openDoc(id){if(!dlg)return;var x=DOC.find(function(y){return y.id===id}),p='assets/img/people/',bg=dlg.querySelector('.people__bg'),nav=dlg.querySelector('.people__nav'),imgs=[],tabs=[],cur=-1;
+ bg.innerHTML='';nav.innerHTML='';
+ function go(k){if(k===cur)return;cur=k;imgs.forEach(function(im,j){im.classList.toggle('is-active',j===k)});tabs.forEach(function(b,j){b.setAttribute('aria-selected',j===k)})}
+ for(var k=1;k<=(x.photos||0);k++){(function(k){var im=new Image();im.alt=k===1?(x.unknown?'Врач клиники «Доктор Шейх»':x.name):'';im.width=1500;im.height=984;im.decoding='async';im.src=p+x.id+'-'+k+'.webp';bg.appendChild(im);imgs.push(im);
+  var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Фото '+k);b.innerHTML='<img src="'+p+x.id+'-'+k+'-av.webp" alt="" width="72" height="72" decoding="async">';nav.appendChild(b);tabs.push(b);b.addEventListener('click',function(){go(k-1)})})(k)}
+ nav.onkeydown=function(e){var s=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!s||!tabs.length)return;e.preventDefault();var n=(cur+s+tabs.length)%tabs.length;go(n);tabs[n].focus()};
+ var dirs=x.tags.map(function(t){return {therapy:'терапия',surgery:'хирургия и имплантация',ortho:'ортодонтия',perio:'пародонтология'}[t]}).join(', ');
+ dlg.querySelector('[data-n]').textContent=x.name;
+ dlg.querySelector('[data-s]').textContent=x.unknown&&!LOCAL?'':x.spec;
+ dlg.querySelector('[data-d]').textContent=dirs?'Направления: '+dirs:(LOCAL?'Направления уточняются':'');
+ dlg.querySelector('[data-e]').textContent=x.exp?'Стаж '+x.exp:(LOCAL?'Стаж уточняется':'');
+ dlg.showModal();requestAnimationFrame(function(){go(0)})}
+if(dlg){dlg.querySelector('.dlg__x').addEventListener('click',function(){dlg.close()});var za=dlg.querySelector('.people__line a');if(za)za.addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})}
 // второе фото врачей подгружаем заранее
 function preloadAlts(){d.querySelectorAll('.doc__alt').forEach(function(i){i.loading='eager'})}
 if(d.readyState==='complete')setTimeout(preloadAlts,500);else addEventListener('load',function(){setTimeout(preloadAlts,500)});
